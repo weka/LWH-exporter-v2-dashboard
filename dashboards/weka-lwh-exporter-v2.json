@@ -21,7 +21,7 @@
       }
     ]
   },
-  "description": "WEKA LWH Exporter v2 (/api/v3/clusters/<id>/stats/prometheus/v2). Every v2 metric is a pre-computed rate or average - use it directly, never wrap it in rate(). Every query is wrapped in max by (<identity labels>) to collapse duplicate scrapes. Reference: https://docs.weka.io/monitor-the-weka-cluster/the-wekaio-support-cloud/export-cluster-metrics-to-prometheus",
+  "description": "WEKA LWH Exporter v2 (/api/v3/clusters/<id>/stats/prometheus/v2), updated for LWH 5.1.2. Every v2 metric is a pre-computed rate or average - use it directly, never wrap it in rate(). Every query is wrapped in max by (<identity labels>) to collapse duplicate scrapes. Reference: https://docs.weka.io/monitor-the-weka-cluster/the-wekaio-support-cloud/export-cluster-metrics-to-prometheus",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
@@ -4241,12 +4241,765 @@
       "type": "timeseries"
     },
     {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ffyvyko3uo6bkd"
+      },
+      "description": "weka_cluster_info. More than one series means an upgrade is in progress.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "N/A"
+                }
+              },
+              "type": "special"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-purple"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 69
+      },
+      "hideTimeOverride": true,
+      "id": 136,
+      "interval": "1m",
+      "maxDataPoints": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {},
+        "textMode": "name",
+        "wideLayout": false
+      },
+      "pluginVersion": "11.6.14+security-04",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "editorMode": "code",
+          "expr": "max by (version) (weka_cluster_info{cluster_name=~\"$cluster\"})",
+          "instant": true,
+          "legendFormat": "{{version}}",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "timeFrom": "5m",
+      "title": "Version",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ffyvyko3uo6bkd"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "N/A"
+                }
+              },
+              "type": "special"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-purple"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 4,
+        "y": 69
+      },
+      "hideTimeOverride": true,
+      "id": 137,
+      "interval": "1m",
+      "maxDataPoints": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {},
+        "textMode": "name",
+        "wideLayout": false
+      },
+      "pluginVersion": "11.6.14+security-04",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "editorMode": "code",
+          "expr": "max by (ha_mode, license_mode, data_reduction_licensed) (weka_cluster_info{cluster_name=~\"$cluster\"})",
+          "instant": true,
+          "legendFormat": "HA {{ha_mode}} / {{license_mode}} / DR licensed: {{data_reduction_licensed}}",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "timeFrom": "5m",
+      "title": "HA / License Mode",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ffyvyko3uo6bkd"
+      },
+      "description": "Seconds since the cluster last started serving IO.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "N/A"
+                }
+              },
+              "type": "special"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-purple"
+              }
+            ]
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 9,
+        "y": 69
+      },
+      "hideTimeOverride": true,
+      "id": 138,
+      "interval": "1m",
+      "maxDataPoints": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {},
+        "textMode": "value",
+        "wideLayout": false
+      },
+      "pluginVersion": "11.6.14+security-04",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "editorMode": "code",
+          "expr": "max(weka_cluster_uptime_seconds{cluster_name=~\"$cluster\"})",
+          "instant": true,
+          "legendFormat": "UPTIME",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "timeFrom": "5m",
+      "title": "Uptime",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ffyvyko3uo6bkd"
+      },
+      "description": "0 when no rebuild is running (see weka_cluster_status{status=\"REBUILDING\"}).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "N/A"
+                }
+              },
+              "type": "special"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-green"
+              },
+              {
+                "color": "yellow",
+                "value": 0.01
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 14,
+        "y": 69
+      },
+      "hideTimeOverride": true,
+      "id": 139,
+      "interval": "1m",
+      "maxDataPoints": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {},
+        "textMode": "value",
+        "wideLayout": false
+      },
+      "pluginVersion": "11.6.14+security-04",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "editorMode": "code",
+          "expr": "max(weka_cluster_rebuild_progress_percent{cluster_name=~\"$cluster\"})",
+          "instant": true,
+          "legendFormat": "REBUILD",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "timeFrom": "5m",
+      "title": "Rebuild Progress",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ffyvyko3uo6bkd"
+      },
+      "description": "A backend server counts as active only when every container on it is active.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "N/A"
+                }
+              },
+              "type": "special"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-purple"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 19,
+        "y": 69
+      },
+      "hideTimeOverride": true,
+      "id": 140,
+      "interval": "1m",
+      "maxDataPoints": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {},
+        "textMode": "value_and_name",
+        "wideLayout": false
+      },
+      "pluginVersion": "11.6.14+security-04",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "editorMode": "code",
+          "expr": "max by (mode, status) (weka_cluster_server_count{cluster_name=~\"$cluster\"})",
+          "instant": true,
+          "legendFormat": "{{mode}} {{status}}",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "timeFrom": "5m",
+      "title": "Servers by Mode / Status",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ffyvyko3uo6bkd"
+      },
+      "description": "Non-zero = QoS limits are throttling that metadata op type.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMin": 0,
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "s"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "READ"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-purple",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "WRITE"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "super-light-purple",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "METADATA"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "semi-dark-blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TOTAL"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "super-light-yellow",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 1
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 10
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 73
+      },
+      "id": 141,
+      "interval": "1m",
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean"
+          ],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "sortBy": "Mean",
+          "sortDesc": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "maxHeight": 600,
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "11.6.14+security-04",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "editorMode": "code",
+          "expr": "max by (op_type) (max by (op_type) (weka_cluster_metadata_qos_delay_seconds_avg{cluster_name=~\"$cluster\"}))",
+          "instant": false,
+          "legendFormat": "{{op_type}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Metadata QoS Delay by Type",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ffyvyko3uo6bkd"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMin": 0,
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "s"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "READ"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-purple",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "WRITE"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "super-light-purple",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "METADATA"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "semi-dark-blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TOTAL"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "super-light-yellow",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 1
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 10
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 73
+      },
+      "id": 142,
+      "interval": "1m",
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean"
+          ],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "sortBy": "Mean",
+          "sortDesc": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "maxHeight": 600,
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "11.6.14+security-04",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "editorMode": "code",
+          "expr": "max by (op_type) (max by (op_type) (weka_cluster_metadata_latency_no_qos_seconds_avg{cluster_name=~\"$cluster\"}))",
+          "instant": false,
+          "legendFormat": "{{op_type}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Metadata Latency Excluding QoS by Type",
+      "type": "timeseries"
+    },
+    {
       "collapsed": false,
       "gridPos": {
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 69
+        "y": 80
       },
       "id": 81,
       "panels": [],
@@ -4291,7 +5044,7 @@
         "h": 4,
         "w": 4,
         "x": 0,
-        "y": 70
+        "y": 81
       },
       "hideTimeOverride": true,
       "id": 63,
@@ -4363,7 +5116,7 @@
         "h": 4,
         "w": 10,
         "x": 4,
-        "y": 70
+        "y": 81
       },
       "id": 64,
       "options": {
@@ -4398,7 +5151,7 @@
             "uid": "ffyvyko3uo6bkd"
           },
           "editorMode": "code",
-          "expr": "sum by (server_name) (max by (server_name, container_id, container_name) (weka_posix_client_read_ops_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
+          "expr": "sum by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_read_ops_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
           "instant": true,
           "legendFormat": "{{server_name}}",
           "range": false,
@@ -4437,7 +5190,7 @@
         "h": 4,
         "w": 10,
         "x": 14,
-        "y": 70
+        "y": 81
       },
       "id": 65,
       "options": {
@@ -4472,7 +5225,7 @@
             "uid": "ffyvyko3uo6bkd"
           },
           "editorMode": "code",
-          "expr": "sum by (server_name) (max by (server_name, container_id, container_name) (weka_posix_client_write_ops_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
+          "expr": "sum by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_write_ops_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
           "instant": true,
           "legendFormat": "{{server_name}}",
           "range": false,
@@ -4545,7 +5298,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 74
+        "y": 85
       },
       "id": 134,
       "options": {
@@ -4711,7 +5464,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 74
+        "y": 85
       },
       "id": 123,
       "interval": "1m",
@@ -4884,7 +5637,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 74
+        "y": 85
       },
       "id": 124,
       "interval": "1m",
@@ -4914,7 +5667,7 @@
             "uid": "ffyvyko3uo6bkd"
           },
           "editorMode": "code",
-          "expr": "topk(10, max by (server_name, container_id, container_name, mode, role) (weka_cpu_utilization_percent{cluster_name=~\"$cluster\",server=~\"$client\",mode=~\"CLIENT\"}))",
+          "expr": "topk(10, max by (server_name, container_id, container_name, mode, role) (weka_cpu_utilization_percent{cluster_name=~\"$cluster\",server_name=~\"$client\",mode=~\"CLIENT\"}))",
           "instant": false,
           "legendFormat": "{{server_name}} {{role}}",
           "range": true,
@@ -5056,7 +5809,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 82
+        "y": 93
       },
       "id": 66,
       "interval": "1m",
@@ -5086,7 +5839,7 @@
             "uid": "ffyvyko3uo6bkd"
           },
           "editorMode": "code",
-          "expr": "sum by (server_name) (max by (server_name, container_id, container_name) (weka_posix_client_read_bytes_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
+          "expr": "sum by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_read_bytes_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
           "instant": false,
           "legendFormat": "{{server_name}}",
           "range": true,
@@ -5228,7 +5981,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 82
+        "y": 93
       },
       "id": 67,
       "interval": "1m",
@@ -5258,7 +6011,7 @@
             "uid": "ffyvyko3uo6bkd"
           },
           "editorMode": "code",
-          "expr": "sum by (server_name) (max by (server_name, container_id, container_name) (weka_posix_client_write_bytes_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
+          "expr": "sum by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_write_bytes_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
           "instant": false,
           "legendFormat": "{{server_name}}",
           "range": true,
@@ -5400,7 +6153,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 90
+        "y": 101
       },
       "id": 68,
       "interval": "1m",
@@ -5430,7 +6183,7 @@
             "uid": "ffyvyko3uo6bkd"
           },
           "editorMode": "code",
-          "expr": "sum by (server_name) (max by (server_name, container_id, container_name) (weka_posix_client_read_ops_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
+          "expr": "sum by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_read_ops_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
           "instant": false,
           "legendFormat": "{{server_name}}",
           "range": true,
@@ -5572,7 +6325,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 90
+        "y": 101
       },
       "id": 69,
       "interval": "1m",
@@ -5602,7 +6355,7 @@
             "uid": "ffyvyko3uo6bkd"
           },
           "editorMode": "code",
-          "expr": "sum by (server_name) (max by (server_name, container_id, container_name) (weka_posix_client_write_ops_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
+          "expr": "sum by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_write_ops_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
           "instant": false,
           "legendFormat": "{{server_name}}",
           "range": true,
@@ -5744,7 +6497,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 98
+        "y": 109
       },
       "id": 70,
       "interval": "1m",
@@ -5774,7 +6527,7 @@
             "uid": "ffyvyko3uo6bkd"
           },
           "editorMode": "code",
-          "expr": "avg by (server_name) (max by (server_name, container_id, container_name) (weka_posix_client_read_latency_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
+          "expr": "avg by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_read_latency_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
           "instant": false,
           "legendFormat": "{{server_name}}",
           "range": true,
@@ -5916,7 +6669,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 98
+        "y": 109
       },
       "id": 71,
       "interval": "1m",
@@ -5946,7 +6699,7 @@
             "uid": "ffyvyko3uo6bkd"
           },
           "editorMode": "code",
-          "expr": "avg by (server_name) (max by (server_name, container_id, container_name) (weka_posix_client_write_latency_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
+          "expr": "avg by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_write_latency_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
           "instant": false,
           "legendFormat": "{{server_name}}",
           "range": true,
@@ -6088,7 +6841,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 106
+        "y": 117
       },
       "id": 75,
       "interval": "1m",
@@ -6260,7 +7013,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 106
+        "y": 117
       },
       "id": 76,
       "interval": "1m",
@@ -6434,7 +7187,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 114
+        "y": 125
       },
       "id": 77,
       "interval": "1m",
@@ -6668,7 +7421,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 114
+        "y": 125
       },
       "id": 78,
       "interval": "1m",
@@ -6793,7 +7546,7 @@
         "h": 9,
         "w": 12,
         "x": 0,
-        "y": 122
+        "y": 133
       },
       "id": 79,
       "interval": "1m",
@@ -6881,7 +7634,7 @@
         "h": 9,
         "w": 12,
         "x": 12,
-        "y": 122
+        "y": 133
       },
       "id": 80,
       "interval": "1m",
@@ -7076,7 +7829,7 @@
         "h": 7,
         "w": 8,
         "x": 0,
-        "y": 131
+        "y": 142
       },
       "id": 72,
       "interval": "1m",
@@ -7102,7 +7855,7 @@
             "uid": "ffyvyko3uo6bkd"
           },
           "editorMode": "code",
-          "expr": "avg by (server_name) (max by (server_name, container_id, container_name) (weka_posix_client_read_latency_no_qos_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
+          "expr": "avg by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_read_latency_no_qos_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
           "instant": false,
           "legendFormat": "{{server_name}}",
           "range": true,
@@ -7244,7 +7997,7 @@
         "h": 7,
         "w": 8,
         "x": 8,
-        "y": 131
+        "y": 142
       },
       "id": 73,
       "interval": "1m",
@@ -7270,7 +8023,7 @@
             "uid": "ffyvyko3uo6bkd"
           },
           "editorMode": "code",
-          "expr": "avg by (server_name) (max by (server_name, container_id, container_name) (weka_posix_client_write_latency_no_qos_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
+          "expr": "avg by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_write_latency_no_qos_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
           "instant": false,
           "legendFormat": "{{server_name}}",
           "range": true,
@@ -7412,7 +8165,7 @@
         "h": 7,
         "w": 8,
         "x": 16,
-        "y": 131
+        "y": 142
       },
       "id": 74,
       "interval": "1m",
@@ -7438,7 +8191,7 @@
             "uid": "ffyvyko3uo6bkd"
           },
           "editorMode": "code",
-          "expr": "avg by (server_name) (max by (server_name, container_id, container_name) (weka_posix_client_read_qos_delay_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
+          "expr": "avg by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_read_qos_delay_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
           "instant": false,
           "legendFormat": "READ {{server_name}}",
           "range": true,
@@ -7450,7 +8203,7 @@
             "uid": "ffyvyko3uo6bkd"
           },
           "editorMode": "code",
-          "expr": "avg by (server_name) (max by (server_name, container_id, container_name) (weka_posix_client_write_qos_delay_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
+          "expr": "avg by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_write_qos_delay_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
           "instant": false,
           "legendFormat": "WRITE {{server_name}}",
           "range": true,
@@ -7461,12 +8214,432 @@
       "type": "timeseries"
     },
     {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ffyvyko3uo6bkd"
+      },
+      "description": "Number of POSIX client containers per WEKA version.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-purple"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 0,
+        "y": 149
+      },
+      "id": 143,
+      "options": {
+        "displayMode": "gradient",
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "maxVizHeight": 40,
+        "minVizHeight": 16,
+        "minVizWidth": 8,
+        "namePlacement": "auto",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showUnfilled": true,
+        "sizing": "auto",
+        "valueMode": "color"
+      },
+      "pluginVersion": "11.6.14+security-04",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "editorMode": "code",
+          "expr": "count by (weka_version) (max by (server_name, container_id, container_name, weka_version) (weka_client_version_info{cluster_name=~\"$cluster\"}))",
+          "instant": true,
+          "legendFormat": "{{weka_version}}",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Client Version Distribution",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ffyvyko3uo6bkd"
+      },
+      "description": "Fraction of data packets transmitted on the first attempt. Below 1 means retransmission.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMin": 0,
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "percentunit",
+          "max": 1
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "READ"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-purple",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "WRITE"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "super-light-purple",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "METADATA"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "semi-dark-blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TOTAL"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "super-light-yellow",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 1
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 10
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 8,
+        "y": 149
+      },
+      "id": 144,
+      "interval": "1m",
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean"
+          ],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "sortBy": "Mean",
+          "sortDesc": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "maxHeight": 600,
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "11.6.14+security-04",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "editorMode": "code",
+          "expr": "avg by (server_name) (max by (server_name, container_id, container_name) (weka_posix_client_goodput_tx_ratio{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
+          "instant": false,
+          "legendFormat": "{{server_name}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Client Goodput TX Ratio",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "ffyvyko3uo6bkd"
+      },
+      "description": "Fraction of data packets received exactly once. Does not account for dropped or corrupted packets.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMin": 0,
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "percentunit",
+          "max": 1
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "READ"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-purple",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "WRITE"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "super-light-purple",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "METADATA"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "semi-dark-blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TOTAL"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "super-light-yellow",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 1
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 10
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 16,
+        "y": 149
+      },
+      "id": 145,
+      "interval": "1m",
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean"
+          ],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "sortBy": "Mean",
+          "sortDesc": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "maxHeight": 600,
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "11.6.14+security-04",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "editorMode": "code",
+          "expr": "avg by (server_name) (max by (server_name, container_id, container_name) (weka_posix_client_goodput_rx_ratio{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
+          "instant": false,
+          "legendFormat": "{{server_name}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Client Goodput RX Ratio",
+      "type": "timeseries"
+    },
+    {
       "collapsed": true,
       "gridPos": {
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 138
+        "y": 156
       },
       "id": 48,
       "panels": [
@@ -8855,7 +10028,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 139
+        "y": 157
       },
       "id": 62,
       "panels": [
@@ -11190,7 +12363,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 140
+        "y": 158
       },
       "id": 92,
       "panels": [
@@ -12731,6 +13904,85 @@
           ],
           "title": "Drive Write Latency",
           "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "description": "weka_drive_state: one series per drive with its status (always 1).",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "custom": {
+                "align": "auto",
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": false
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "text"
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 24,
+            "x": 0,
+            "y": 1067
+          },
+          "id": 146,
+          "options": {
+            "cellHeight": "sm",
+            "footer": {
+              "countRows": false,
+              "fields": "",
+              "reducer": [
+                "sum"
+              ],
+              "show": false
+            },
+            "showHeader": true
+          },
+          "pluginVersion": "11.6.14+security-04",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "max by (server_name, disk_id, serial, model, status) (weka_drive_state{cluster_name=~\"$cluster\"})",
+              "instant": true,
+              "legendFormat": "",
+              "range": false,
+              "refId": "A",
+              "format": "table"
+            }
+          ],
+          "title": "Drive Inventory",
+          "transformations": [
+            {
+              "id": "organize",
+              "options": {
+                "excludeByName": {
+                  "Time": true,
+                  "Value": true
+                }
+              }
+            }
+          ],
+          "type": "table"
         }
       ],
       "title": "Drives",
@@ -12742,7 +13994,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 141
+        "y": 159
       },
       "id": 39,
       "panels": [
@@ -13612,7 +14864,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 142
+        "y": 160
       },
       "id": 97,
       "panels": [
@@ -13778,7 +15030,7 @@
                 "uid": "ffyvyko3uo6bkd"
               },
               "editorMode": "code",
-              "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path) (weka_qd_read_bytes_per_second{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
+              "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name) (weka_qd_read_bytes_per_second{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
               "instant": false,
               "legendFormat": "READ {{qd_name}}",
               "range": true,
@@ -13790,7 +15042,7 @@
                 "uid": "ffyvyko3uo6bkd"
               },
               "editorMode": "code",
-              "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path) (weka_qd_write_bytes_per_second{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
+              "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name) (weka_qd_write_bytes_per_second{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
               "instant": false,
               "legendFormat": "WRITE {{qd_name}}",
               "range": true,
@@ -13962,7 +15214,7 @@
                 "uid": "ffyvyko3uo6bkd"
               },
               "editorMode": "code",
-              "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path) (weka_qd_read_ops_per_second{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
+              "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name) (weka_qd_read_ops_per_second{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
               "instant": false,
               "legendFormat": "READ {{qd_name}}",
               "range": true,
@@ -13974,7 +15226,7 @@
                 "uid": "ffyvyko3uo6bkd"
               },
               "editorMode": "code",
-              "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path) (weka_qd_write_ops_per_second{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
+              "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name) (weka_qd_write_ops_per_second{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
               "instant": false,
               "legendFormat": "WRITE {{qd_name}}",
               "range": true,
@@ -14146,7 +15398,7 @@
                 "uid": "ffyvyko3uo6bkd"
               },
               "editorMode": "code",
-              "expr": "avg by (qd_name, fs_name) (max by (inode, qd_name, fs_name, path) (weka_qd_read_latency_seconds_avg{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
+              "expr": "avg by (qd_name, fs_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name) (weka_qd_read_latency_seconds_avg{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
               "instant": false,
               "legendFormat": "{{qd_name}} ({{fs_name}})",
               "range": true,
@@ -14318,7 +15570,7 @@
                 "uid": "ffyvyko3uo6bkd"
               },
               "editorMode": "code",
-              "expr": "avg by (qd_name, fs_name) (max by (inode, qd_name, fs_name, path) (weka_qd_write_latency_seconds_avg{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
+              "expr": "avg by (qd_name, fs_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name) (weka_qd_write_latency_seconds_avg{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
               "instant": false,
               "legendFormat": "{{qd_name}} ({{fs_name}})",
               "range": true,
@@ -14327,6 +15579,285 @@
           ],
           "title": "Quota Domain Write Latency",
           "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "description": "Used bytes from the latest quota report; soft/hard limit series exist only when a limit is set.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "axisSoftMin": 0,
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "bytes"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "READ"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "dark-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "WRITE"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "METADATA"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "semi-dark-blue",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-yellow",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 1
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 648
+          },
+          "id": 147,
+          "interval": "1m",
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Mean",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.14+security-04",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name, owner) (weka_qd_used_bytes{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
+              "instant": false,
+              "legendFormat": "USED {{qd_name}}",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name, owner) (weka_qd_soft_limit_bytes{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
+              "instant": false,
+              "legendFormat": "SOFT {{qd_name}}",
+              "range": true,
+              "refId": "B"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name, owner) (weka_qd_hard_limit_bytes{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
+              "instant": false,
+              "legendFormat": "HARD {{qd_name}}",
+              "range": true,
+              "refId": "C"
+            }
+          ],
+          "title": "Quota Domain Usage vs Limits",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "description": "Only quota domains with a hard limit are shown.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "dark-purple"
+                  },
+                  {
+                    "color": "yellow",
+                    "value": 0.8
+                  },
+                  {
+                    "color": "red",
+                    "value": 0.95
+                  }
+                ]
+              },
+              "unit": "percentunit",
+              "max": 1
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 648
+          },
+          "id": 148,
+          "options": {
+            "displayMode": "gradient",
+            "legend": {
+              "calcs": [],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": false
+            },
+            "maxVizHeight": 40,
+            "minVizHeight": 16,
+            "minVizWidth": 8,
+            "namePlacement": "auto",
+            "orientation": "horizontal",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showUnfilled": true,
+            "sizing": "auto",
+            "valueMode": "color"
+          },
+          "pluginVersion": "11.6.14+security-04",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "max by (cluster_name, qd_name, fs_name, path) (weka_qd_used_bytes{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}) / max by (cluster_name, qd_name, fs_name, path) (weka_qd_hard_limit_bytes{cluster_name=~\"$cluster\",qd_name=~\"$qd\"})",
+              "instant": true,
+              "legendFormat": "{{qd_name}} ({{fs_name}}:{{path}})",
+              "range": false,
+              "refId": "A"
+            }
+          ],
+          "title": "Quota Used % of Hard Limit",
+          "type": "bargauge"
         }
       ],
       "title": "Quota Domains",
@@ -14338,7 +15869,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 143
+        "y": 161
       },
       "id": 103,
       "panels": [
@@ -15261,6 +16792,926 @@
           ],
           "title": "Tenant QoS Throttle Delay",
           "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "axisSoftMin": 0,
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "ops"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "READ"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "dark-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "WRITE"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "METADATA"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "semi-dark-blue",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-yellow",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 1
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 656
+          },
+          "id": 149,
+          "interval": "1m",
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Mean",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.14+security-04",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum by (tenant_name) (max by (tenant, tenant_name, op_type) (weka_tenant_metadata_ops_per_second{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
+              "instant": false,
+              "legendFormat": "{{tenant_name}}",
+              "range": true,
+              "refId": "A"
+            }
+          ],
+          "title": "Tenant Metadata Ops",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "axisSoftMin": 0,
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "s"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "READ"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "dark-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "WRITE"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "METADATA"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "semi-dark-blue",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-yellow",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 1
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 656
+          },
+          "id": 150,
+          "interval": "1m",
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Mean",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.14+security-04",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "avg by (tenant_name) (max by (tenant, tenant_name, op_type) (weka_tenant_metadata_latency_seconds_avg{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
+              "instant": false,
+              "legendFormat": "{{tenant_name}} total",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "avg by (tenant_name) (max by (tenant, tenant_name, op_type) (weka_tenant_metadata_latency_no_qos_seconds_avg{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
+              "instant": false,
+              "legendFormat": "{{tenant_name}} no-QoS",
+              "range": true,
+              "refId": "B"
+            }
+          ],
+          "title": "Tenant Metadata Latency",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "description": "Non-zero = the tenant's metadata ops are throttled by QoS limits.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "axisSoftMin": 0,
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "s"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "READ"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "dark-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "WRITE"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "METADATA"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "semi-dark-blue",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-yellow",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 1
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 7,
+            "w": 12,
+            "x": 0,
+            "y": 664
+          },
+          "id": 151,
+          "interval": "1m",
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Mean",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.14+security-04",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "avg by (tenant_name) (max by (tenant, tenant_name, op_type) (weka_tenant_metadata_qos_delay_seconds_avg{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
+              "instant": false,
+              "legendFormat": "{{tenant_name}}",
+              "range": true,
+              "refId": "A"
+            }
+          ],
+          "title": "Tenant Metadata QoS Delay",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "axisSoftMin": 0,
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "s"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "READ"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "dark-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "WRITE"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "METADATA"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "semi-dark-blue",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-yellow",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 1
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 671
+          },
+          "id": 152,
+          "interval": "1m",
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Mean",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.14+security-04",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "histogram_quantile(0.50, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_read_duration_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
+              "instant": false,
+              "legendFormat": "p50 {{tenant_name}}",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "histogram_quantile(0.95, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_read_duration_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
+              "instant": false,
+              "legendFormat": "p95 {{tenant_name}}",
+              "range": true,
+              "refId": "B"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "histogram_quantile(0.99, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_read_duration_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
+              "instant": false,
+              "legendFormat": "p99 {{tenant_name}}",
+              "range": true,
+              "refId": "C"
+            }
+          ],
+          "title": "Tenant Read Latency Percentiles",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "axisSoftMin": 0,
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "s"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "READ"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "dark-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "WRITE"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "METADATA"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "semi-dark-blue",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-yellow",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 1
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 671
+          },
+          "id": 153,
+          "interval": "1m",
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Mean",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.14+security-04",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "histogram_quantile(0.50, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_write_duration_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
+              "instant": false,
+              "legendFormat": "p50 {{tenant_name}}",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "histogram_quantile(0.95, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_write_duration_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
+              "instant": false,
+              "legendFormat": "p95 {{tenant_name}}",
+              "range": true,
+              "refId": "B"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "histogram_quantile(0.99, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_write_duration_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
+              "instant": false,
+              "legendFormat": "p99 {{tenant_name}}",
+              "range": true,
+              "refId": "C"
+            }
+          ],
+          "title": "Tenant Write Latency Percentiles",
+          "type": "timeseries"
         }
       ],
       "title": "Tenants",
@@ -15272,7 +17723,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 144
+        "y": 162
       },
       "id": 122,
       "panels": [
@@ -16726,7 +19177,7 @@
             "type": "prometheus",
             "uid": "ffyvyko3uo6bkd"
           },
-          "description": "",
+          "description": "weka_s3_bucket_{read,write}_bytes, windowed per scrape interval. bucket=\"_all\" = no per-bucket attribution (cluster < 5.1.30). With the per-cluster tenant-metrics toggle only root-owned buckets are emitted.",
           "fieldConfig": {
             "defaults": {
               "color": {
@@ -16883,9 +19334,9 @@
                 "uid": "ffyvyko3uo6bkd"
               },
               "editorMode": "code",
-              "expr": "sum by (fs_name) (max by (fs_name, fs_id) (weka_s3_fs_read_bytes{cluster_name=~\"$cluster\"}))",
+              "expr": "sum by (fs_name, bucket) (max by (fs_name, fs_id, bucket, tenant, tenant_name) (weka_s3_bucket_read_bytes{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}))",
               "instant": false,
-              "legendFormat": "READ {{fs_name}}",
+              "legendFormat": "READ {{fs_name}} / {{bucket}}",
               "range": true,
               "refId": "A"
             },
@@ -16895,14 +19346,14 @@
                 "uid": "ffyvyko3uo6bkd"
               },
               "editorMode": "code",
-              "expr": "sum by (fs_name) (max by (fs_name, fs_id) (weka_s3_fs_write_bytes{cluster_name=~\"$cluster\"}))",
+              "expr": "sum by (fs_name, bucket) (max by (fs_name, fs_id, bucket, tenant, tenant_name) (weka_s3_bucket_write_bytes{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}))",
               "instant": false,
-              "legendFormat": "WRITE {{fs_name}}",
+              "legendFormat": "WRITE {{fs_name}} / {{bucket}}",
               "range": true,
               "refId": "B"
             }
           ],
-          "title": "S3 Throughput by Filesystem",
+          "title": "S3 Throughput by Bucket",
           "type": "timeseries"
         },
         {
@@ -16910,7 +19361,7 @@
             "type": "prometheus",
             "uid": "ffyvyko3uo6bkd"
           },
-          "description": "",
+          "description": "weka_s3_bucket_requests, windowed per scrape interval (no rate()).",
           "fieldConfig": {
             "defaults": {
               "color": {
@@ -17067,14 +19518,14 @@
                 "uid": "ffyvyko3uo6bkd"
               },
               "editorMode": "code",
-              "expr": "sum by (fs_name, api) (max by (fs_name, fs_id, api) (weka_s3_fs_requests{cluster_name=~\"$cluster\"}))",
+              "expr": "sum by (fs_name, bucket, api) (max by (fs_name, fs_id, bucket, tenant, tenant_name, api) (weka_s3_bucket_requests{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}))",
               "instant": false,
-              "legendFormat": "{{fs_name}} / {{api}}",
+              "legendFormat": "{{fs_name}} / {{bucket}} / {{api}}",
               "range": true,
               "refId": "A"
             }
           ],
-          "title": "S3 Requests by Filesystem",
+          "title": "S3 Requests by Bucket",
           "type": "timeseries"
         },
         {
@@ -17082,7 +19533,7 @@
             "type": "prometheus",
             "uid": "ffyvyko3uo6bkd"
           },
-          "description": "",
+          "description": "weka_s3_bucket_responses, code class 1xx-5xx, windowed per scrape interval (no rate()).",
           "fieldConfig": {
             "defaults": {
               "color": {
@@ -17239,14 +19690,14 @@
                 "uid": "ffyvyko3uo6bkd"
               },
               "editorMode": "code",
-              "expr": "sum by (fs_name, code) (max by (fs_name, fs_id, code) (weka_s3_fs_status{cluster_name=~\"$cluster\"}))",
+              "expr": "sum by (fs_name, bucket, code) (max by (fs_name, fs_id, bucket, tenant, tenant_name, code) (weka_s3_bucket_responses{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}))",
               "instant": false,
-              "legendFormat": "{{fs_name}} {{code}}",
+              "legendFormat": "{{fs_name}} / {{bucket}} {{code}}",
               "range": true,
               "refId": "A"
             }
           ],
-          "title": "S3 Response Codes by Filesystem",
+          "title": "S3 Response Codes by Bucket",
           "type": "timeseries"
         },
         {
@@ -17760,6 +20211,1490 @@
           ],
           "title": "S3 Lifecycle Ops by Bucket",
           "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "description": "S3 QoS bucket-busy gate rejections (HTTP 503). \"Bucket\" is the QoS token bucket, not an S3 bucket.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "axisSoftMin": 0,
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "ops"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "READ"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "dark-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "WRITE"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "METADATA"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "semi-dark-blue",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-yellow",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 1
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 686
+          },
+          "id": 154,
+          "interval": "1m",
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Mean",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.14+security-04",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "max by (api) (max by (api) (weka_s3_qos_rejects_per_second{cluster_name=~\"$cluster\"}))",
+              "instant": false,
+              "legendFormat": "{{api}}",
+              "range": true,
+              "refId": "A"
+            }
+          ],
+          "title": "S3 QoS Rejects by API (503)",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "description": "Sessions = requests that hit EXFULL and entered the retry path; attempts >= sessions. Canceled = client disconnect/timeout; exhausted = retry budget used up, HTTP 503.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "axisSoftMin": 0,
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "ops"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "READ"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "dark-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "WRITE"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "METADATA"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "semi-dark-blue",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-yellow",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 1
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 686
+          },
+          "id": 155,
+          "interval": "1m",
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Mean",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.14+security-04",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum(max by (op) (weka_s3_qos_retry_sessions_per_second{cluster_name=~\"$cluster\"}))",
+              "instant": false,
+              "legendFormat": "SESSIONS",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum(max by (op) (weka_s3_qos_retry_attempts_per_second{cluster_name=~\"$cluster\"}))",
+              "instant": false,
+              "legendFormat": "ATTEMPTS",
+              "range": true,
+              "refId": "B"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum(max by (op) (weka_s3_qos_retry_canceled_per_second{cluster_name=~\"$cluster\"}))",
+              "instant": false,
+              "legendFormat": "CANCELED",
+              "range": true,
+              "refId": "C"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum(max by (op) (weka_s3_qos_retry_exhausted_per_second{cluster_name=~\"$cluster\"}))",
+              "instant": false,
+              "legendFormat": "EXHAUSTED (503)",
+              "range": true,
+              "refId": "D"
+            }
+          ],
+          "title": "S3 QoS Retries",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "description": "Per scrape interval. Root tenant is excluded; absent on clusters < 5.1.30.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "axisSoftMin": 0,
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "decbytes"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "READ"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "dark-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "WRITE"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "METADATA"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "semi-dark-blue",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-yellow",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 1
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 694
+          },
+          "id": 156,
+          "interval": "1m",
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Mean",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.14+security-04",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum by (tenant_name) (max by (tenant, tenant_name) (weka_tenant_s3_read_bytes{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
+              "instant": false,
+              "legendFormat": "READ {{tenant_name}}",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum by (tenant_name) (max by (tenant, tenant_name) (weka_tenant_s3_write_bytes{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
+              "instant": false,
+              "legendFormat": "WRITE {{tenant_name}}",
+              "range": true,
+              "refId": "B"
+            }
+          ],
+          "title": "S3 Throughput by Tenant",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "axisSoftMin": 0,
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "none"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "READ"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "dark-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "WRITE"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "METADATA"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "semi-dark-blue",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-yellow",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 1
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 694
+          },
+          "id": 157,
+          "interval": "1m",
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Mean",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.14+security-04",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum by (tenant_name, api) (max by (tenant, tenant_name, api) (weka_tenant_s3_requests{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
+              "instant": false,
+              "legendFormat": "{{tenant_name}} / {{api}}",
+              "range": true,
+              "refId": "A"
+            }
+          ],
+          "title": "S3 Requests by Tenant",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "axisSoftMin": 0,
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "none"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "READ"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "dark-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "WRITE"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "METADATA"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "semi-dark-blue",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-yellow",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 1
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 702
+          },
+          "id": 158,
+          "interval": "1m",
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Mean",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.14+security-04",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum by (tenant_name, code) (max by (tenant, tenant_name, code) (weka_tenant_s3_status{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
+              "instant": false,
+              "legendFormat": "{{tenant_name}} {{code}}",
+              "range": true,
+              "refId": "A"
+            }
+          ],
+          "title": "S3 Response Codes by Tenant",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "description": "Top finite bucket is 0.5 s, so higher quantiles saturate there.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "axisSoftMin": 0,
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "s"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "READ"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "dark-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "WRITE"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "METADATA"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "semi-dark-blue",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-yellow",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 1
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 702
+          },
+          "id": 159,
+          "interval": "1m",
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Mean",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.14+security-04",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "histogram_quantile(0.50, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_s3_ttlb_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
+              "instant": false,
+              "legendFormat": "p50 {{tenant_name}}",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "histogram_quantile(0.95, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_s3_ttlb_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
+              "instant": false,
+              "legendFormat": "p95 {{tenant_name}}",
+              "range": true,
+              "refId": "B"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "histogram_quantile(0.99, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_s3_ttlb_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
+              "instant": false,
+              "legendFormat": "p99 {{tenant_name}}",
+              "range": true,
+              "refId": "C"
+            }
+          ],
+          "title": "S3 TTLB Percentiles by Tenant",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "axisSoftMin": 0,
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "ops"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "READ"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "dark-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "WRITE"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "METADATA"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "semi-dark-blue",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-yellow",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 1
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 710
+          },
+          "id": 160,
+          "interval": "1m",
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Mean",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.14+security-04",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum by (tenant_name) (max by (tenant, tenant_name, api) (weka_tenant_s3_qos_rejects_per_second{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
+              "instant": false,
+              "legendFormat": "{{tenant_name}}",
+              "range": true,
+              "refId": "A"
+            }
+          ],
+          "title": "S3 QoS Rejects by Tenant",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "ffyvyko3uo6bkd"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "axisSoftMin": 0,
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "linear",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "min": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  }
+                ]
+              },
+              "unit": "ops"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "READ"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "dark-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "WRITE"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-purple",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "METADATA"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "semi-dark-blue",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "TOTAL"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "super-light-yellow",
+                      "mode": "fixed"
+                    }
+                  },
+                  {
+                    "id": "custom.lineWidth",
+                    "value": 1
+                  },
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 10
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 710
+          },
+          "id": 161,
+          "interval": "1m",
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Mean",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "11.6.14+security-04",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum by (tenant_name) (max by (tenant, tenant_name, op) (weka_tenant_s3_qos_retry_sessions_per_second{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
+              "instant": false,
+              "legendFormat": "SESSIONS {{tenant_name}}",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum by (tenant_name) (max by (tenant, tenant_name, op) (weka_tenant_s3_qos_retry_attempts_per_second{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
+              "instant": false,
+              "legendFormat": "ATTEMPTS {{tenant_name}}",
+              "range": true,
+              "refId": "B"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum by (tenant_name) (max by (tenant, tenant_name, op) (weka_tenant_s3_qos_retry_canceled_per_second{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
+              "instant": false,
+              "legendFormat": "CANCELED {{tenant_name}}",
+              "range": true,
+              "refId": "C"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "ffyvyko3uo6bkd"
+              },
+              "editorMode": "code",
+              "expr": "sum by (tenant_name) (max by (tenant, tenant_name, op) (weka_tenant_s3_qos_retry_exhausted_per_second{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
+              "instant": false,
+              "legendFormat": "EXHAUSTED {{tenant_name}}",
+              "range": true,
+              "refId": "D"
+            }
+          ],
+          "title": "S3 QoS Retries by Tenant",
+          "type": "timeseries"
         }
       ],
       "title": "S3 Protocol",
@@ -17952,5 +21887,5 @@
   "timezone": "Asia/Taipei",
   "title": "WEKA LWH Exporter v2",
   "uid": "weka-exporter-v2-2",
-  "version": 64
+  "version": 65
 }
