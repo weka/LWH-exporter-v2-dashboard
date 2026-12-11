@@ -14,7 +14,7 @@ See [Prometheus scrape example](#prometheus-scrape-example) for setup.
 | | |
 |---|---|
 | Dashboard title | `WEKA LWH Exporter v2` |
-| UID | `weka-exporter-v2-2` |
+| UID | `weka-exporter-v2` |
 | Grafana | 11.6.x (schemaVersion 41) |
 | Datasource | Prometheus |
 | Tags | `wekahome`, `weka`, `exporter-v2` |
