@@ -87,7 +87,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "Value is 1 for OK/REBUILDING/REDISTRIBUTING; the status label carries the real state.",
       "fieldConfig": {
@@ -155,7 +155,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (status) (weka_cluster_status{cluster_name=~\"$cluster\"})",
@@ -172,7 +172,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -236,7 +236,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (status) (weka_cluster_io_status{cluster_name=~\"$cluster\"})",
@@ -253,7 +253,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -317,7 +317,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (status) (weka_cluster_license_status{cluster_name=~\"$cluster\"})",
@@ -334,7 +334,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "ETH = Ethernet, IB = InfiniBand",
       "fieldConfig": {
@@ -398,7 +398,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (link_type) (weka_cluster_link_type{cluster_name=~\"$cluster\"})",
@@ -415,7 +415,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -491,7 +491,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "sum(max by (severity) (weka_cluster_alerts_count{cluster_name=~\"$cluster\"}))",
@@ -508,7 +508,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -572,10 +572,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "sum(max by (server_name, container_id, container_name, mode, role, status) (weka_container_process_count{cluster_name=~\"$cluster\",role=\"frontend\"}))",
+          "expr": "sum(max by (server_name, container_id, container_name, mode, role, status) (weka_container_process_count{cluster_name=~\"$cluster\",status=\"active\",role=\"frontend\"}))",
           "instant": true,
           "legendFormat": "FE ROLES",
           "range": false,
@@ -584,10 +584,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "sum(max by (server_name, container_id, container_name, mode, role, status) (weka_container_process_count{cluster_name=~\"$cluster\",role=\"compute\"}))",
+          "expr": "sum(max by (server_name, container_id, container_name, mode, role, status) (weka_container_process_count{cluster_name=~\"$cluster\",status=\"active\",role=\"compute\"}))",
           "instant": true,
           "legendFormat": "COMPUTE ROLES",
           "range": false,
@@ -596,10 +596,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "sum(max by (server_name, container_id, container_name, mode, role, status) (weka_container_process_count{cluster_name=~\"$cluster\",role=\"drives\"}))",
+          "expr": "sum(max by (server_name, container_id, container_name, mode, role, status) (weka_container_process_count{cluster_name=~\"$cluster\",status=\"active\",role=\"drives\"}))",
           "instant": true,
           "legendFormat": "DRIVE ROLES",
           "range": false,
@@ -614,7 +614,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -678,7 +678,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (capacity_type) (weka_cluster_capacity_bytes{cluster_name=~\"$cluster\",capacity_type=\"total_usable\"})",
@@ -695,7 +695,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -759,7 +759,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (capacity_type) (weka_cluster_capacity_bytes{cluster_name=~\"$cluster\",capacity_type=\"used\"})",
@@ -770,13 +770,13 @@
         }
       ],
       "timeFrom": "5m",
-      "title": "SSD Capacity",
+      "title": "Allocated Capacity",
       "type": "stat"
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -840,7 +840,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (capacity_type) (weka_cluster_capacity_bytes{cluster_name=~\"$cluster\",capacity_type=\"written\"})",
@@ -851,13 +851,13 @@
         }
       ],
       "timeFrom": "5m",
-      "title": "Used SSD Capacity",
+      "title": "Written Data",
       "type": "stat"
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -921,7 +921,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (capacity_type) (weka_cluster_capacity_bytes{cluster_name=~\"$cluster\",capacity_type=\"free\"})",
@@ -938,7 +938,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "Active drives emit no series, so anything above 0 is a failed or removed drive.",
       "fieldConfig": {
@@ -1006,7 +1006,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "count(max by (server_name, disk_id, serial, model, target_state) (weka_drive_inactive{cluster_name=~\"$cluster\"})) or vector(0)",
@@ -1023,7 +1023,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -1087,7 +1087,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "count(count by (server_name) (max by (server_name, container_id, container_name, mode, role, status) (weka_container_process_count{cluster_name=~\"$cluster\",mode=\"backend\"})))",
@@ -1099,7 +1099,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "count(count by (server_name) (max by (server_name, container_id, container_name, mode, role, status) (weka_container_process_count{cluster_name=~\"$cluster\",mode=\"client\"})))",
@@ -1111,7 +1111,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "sum(max by (status) (weka_cluster_drives_count{cluster_name=~\"$cluster\",status=\"active\"}))",
@@ -1199,7 +1199,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "POSIX Driver layer, all protocols. Already a rate - no rate() applied.",
       "fieldConfig": {
@@ -1352,7 +1352,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max(weka_cluster_read_bytes_per_second{cluster_name=~\"$cluster\"})",
@@ -1364,7 +1364,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max(weka_cluster_write_bytes_per_second{cluster_name=~\"$cluster\"})",
@@ -1376,7 +1376,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "(max(weka_cluster_read_bytes_per_second{cluster_name=~\"$cluster\"}) or vector(0)) + (max(weka_cluster_write_bytes_per_second{cluster_name=~\"$cluster\"}) or vector(0))",
@@ -1392,7 +1392,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -1456,7 +1456,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "count(count by (server_name) (max by (server_name, container_id, container_name, mode, role, status) (weka_container_process_count{cluster_name=~\"$cluster\"})))",
@@ -1468,10 +1468,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "sum(max by (mode, status) (weka_cluster_container_count{cluster_name=~\"$cluster\"}))",
+          "expr": "sum(max by (mode, status) (weka_cluster_container_count{cluster_name=~\"$cluster\",status=\"active\"}))",
           "instant": true,
           "legendFormat": "CONTAINERS",
           "range": false,
@@ -1480,10 +1480,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "sum(max by (server_name, container_id, container_name, mode, role, status) (weka_container_process_count{cluster_name=~\"$cluster\"}))",
+          "expr": "sum(max by (server_name, container_id, container_name, mode, role, status) (weka_container_process_count{cluster_name=~\"$cluster\",status=\"active\"}))",
           "instant": true,
           "legendFormat": "PROCESSES",
           "range": false,
@@ -1568,7 +1568,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -1721,7 +1721,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max(weka_cluster_read_ops_per_second{cluster_name=~\"$cluster\"})",
@@ -1733,7 +1733,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max(weka_cluster_write_ops_per_second{cluster_name=~\"$cluster\"})",
@@ -1745,7 +1745,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "sum(max by (op_type) (weka_cluster_metadata_ops_per_second{cluster_name=~\"$cluster\"}))",
@@ -1757,7 +1757,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "(max(weka_cluster_read_ops_per_second{cluster_name=~\"$cluster\"}) or vector(0)) + (max(weka_cluster_write_ops_per_second{cluster_name=~\"$cluster\"}) or vector(0)) + (sum(max by (op_type) (weka_cluster_metadata_ops_per_second{cluster_name=~\"$cluster\"})) or vector(0))",
@@ -1773,7 +1773,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "num_failures=0 means fully protected. Below 100% there means data at risk.",
       "fieldConfig": {
@@ -1840,7 +1840,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (num_failures) (weka_cluster_protection_level_percent{cluster_name=~\"$cluster\"})",
@@ -1857,7 +1857,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "le is already in seconds. Windowed values - no rate() before histogram_quantile().",
       "fieldConfig": {
@@ -2015,7 +2015,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.50, sum by (le) (max by (le) (weka_cluster_read_duration_seconds_bucket{cluster_name=~\"$cluster\"})))",
@@ -2027,7 +2027,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.75, sum by (le) (max by (le) (weka_cluster_read_duration_seconds_bucket{cluster_name=~\"$cluster\"})))",
@@ -2039,7 +2039,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.90, sum by (le) (max by (le) (weka_cluster_read_duration_seconds_bucket{cluster_name=~\"$cluster\"})))",
@@ -2051,7 +2051,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.95, sum by (le) (max by (le) (weka_cluster_read_duration_seconds_bucket{cluster_name=~\"$cluster\"})))",
@@ -2063,7 +2063,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.99, sum by (le) (max by (le) (weka_cluster_read_duration_seconds_bucket{cluster_name=~\"$cluster\"})))",
@@ -2075,7 +2075,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.999, sum by (le) (max by (le) (weka_cluster_read_duration_seconds_bucket{cluster_name=~\"$cluster\"})))",
@@ -2091,7 +2091,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "All 5 severities are emitted, including zeros.",
       "fieldConfig": {
@@ -2153,7 +2153,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (severity) (weka_cluster_alerts_count{cluster_name=~\"$cluster\"})",
@@ -2169,7 +2169,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -2327,7 +2327,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.50, sum by (le) (max by (le) (weka_cluster_write_duration_seconds_bucket{cluster_name=~\"$cluster\"})))",
@@ -2339,7 +2339,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.75, sum by (le) (max by (le) (weka_cluster_write_duration_seconds_bucket{cluster_name=~\"$cluster\"})))",
@@ -2351,7 +2351,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.90, sum by (le) (max by (le) (weka_cluster_write_duration_seconds_bucket{cluster_name=~\"$cluster\"})))",
@@ -2363,7 +2363,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.95, sum by (le) (max by (le) (weka_cluster_write_duration_seconds_bucket{cluster_name=~\"$cluster\"})))",
@@ -2375,7 +2375,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.99, sum by (le) (max by (le) (weka_cluster_write_duration_seconds_bucket{cluster_name=~\"$cluster\"})))",
@@ -2387,7 +2387,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.999, sum by (le) (max by (le) (weka_cluster_write_duration_seconds_bucket{cluster_name=~\"$cluster\"})))",
@@ -2403,7 +2403,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -2524,7 +2524,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max(weka_cluster_read_ops_per_second{cluster_name=~\"$cluster\"})",
@@ -2536,7 +2536,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max(weka_cluster_write_ops_per_second{cluster_name=~\"$cluster\"})",
@@ -2548,7 +2548,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "sum(max by (op_type) (weka_cluster_metadata_ops_per_second{cluster_name=~\"$cluster\"}))",
@@ -2565,7 +2565,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -2721,7 +2721,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (op_type) (weka_cluster_metadata_ops_per_second{cluster_name=~\"$cluster\"})",
@@ -2737,7 +2737,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -2893,7 +2893,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (op_type) (weka_cluster_metadata_latency_seconds_avg{cluster_name=~\"$cluster\"})",
@@ -2909,7 +2909,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "Already an average - never wrap in rate().",
       "fieldConfig": {
@@ -3061,7 +3061,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max(weka_cluster_read_latency_seconds_avg{cluster_name=~\"$cluster\"})",
@@ -3073,7 +3073,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max(weka_cluster_write_latency_seconds_avg{cluster_name=~\"$cluster\"})",
@@ -3089,7 +3089,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -3241,10 +3241,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "max(weka_cluster_read_bytes_per_second{cluster_name=~\"$cluster\"}) / max(weka_cluster_read_ops_per_second{cluster_name=~\"$cluster\"})",
+          "expr": "max(weka_cluster_read_bytes_per_second{cluster_name=~\"$cluster\"}) / (max(weka_cluster_read_ops_per_second{cluster_name=~\"$cluster\"}) > 0)",
           "instant": false,
           "legendFormat": "READ",
           "range": true,
@@ -3253,10 +3253,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "max(weka_cluster_write_bytes_per_second{cluster_name=~\"$cluster\"}) / max(weka_cluster_write_ops_per_second{cluster_name=~\"$cluster\"})",
+          "expr": "max(weka_cluster_write_bytes_per_second{cluster_name=~\"$cluster\"}) / (max(weka_cluster_write_ops_per_second{cluster_name=~\"$cluster\"}) > 0)",
           "instant": false,
           "legendFormat": "WRITE",
           "range": true,
@@ -3269,7 +3269,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -3421,7 +3421,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (http_code_group) (weka_cluster_api_requests_per_second{cluster_name=~\"$cluster\"})",
@@ -3437,7 +3437,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "Subtract from Average Latency to get latency without the QoS contribution.",
       "fieldConfig": {
@@ -3589,7 +3589,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max(weka_cluster_read_qos_delay_seconds_avg{cluster_name=~\"$cluster\"})",
@@ -3601,7 +3601,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max(weka_cluster_write_qos_delay_seconds_avg{cluster_name=~\"$cluster\"})",
@@ -3617,7 +3617,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -3769,7 +3769,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max(weka_cluster_read_latency_seconds_avg{cluster_name=~\"$cluster\"}) - (max(weka_cluster_read_qos_delay_seconds_avg{cluster_name=~\"$cluster\"}) or vector(0))",
@@ -3781,7 +3781,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max(weka_cluster_write_latency_seconds_avg{cluster_name=~\"$cluster\"}) - (max(weka_cluster_write_qos_delay_seconds_avg{cluster_name=~\"$cluster\"}) or vector(0))",
@@ -3797,7 +3797,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -3850,7 +3850,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "sum(weka_container_process_count{cluster_name=~\"$cluster\", status=\"active\"}) / sum(weka_container_process_count{cluster_name=~\"$cluster\", status=\"total\"})",
@@ -3865,7 +3865,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -3959,7 +3959,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -3973,7 +3973,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "exemplar": false,
@@ -4051,7 +4051,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -4132,10 +4132,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "sum by (role) (weka_container_process_count{cluster_name=~\"$cluster\", status=\"active\", mode!=\"CLIENT\"})",
+          "expr": "sum by (role) (weka_container_process_count{cluster_name=~\"$cluster\", status=\"active\", mode=\"backend\"})",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -4147,7 +4147,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -4228,10 +4228,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "sum by (server_name, mode) (weka_container_process_count{cluster_name=~\"$cluster\", mode=\"backend\", mode!=\"CLIENT\", status=\"active\"})",
+          "expr": "sum by (server_name, mode) (weka_container_process_count{cluster_name=~\"$cluster\", mode=\"backend\", status=\"active\"})",
           "legendFormat": "{{server_name}} {{mode}}",
           "range": true,
           "refId": "A"
@@ -4243,7 +4243,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "weka_cluster_info. More than one series means an upgrade is in progress.",
       "fieldConfig": {
@@ -4307,7 +4307,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (version) (weka_cluster_info{cluster_name=~\"$cluster\"})",
@@ -4324,7 +4324,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -4388,7 +4388,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (ha_mode, license_mode, data_reduction_licensed) (weka_cluster_info{cluster_name=~\"$cluster\"})",
@@ -4405,7 +4405,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "Seconds since the cluster last started serving IO.",
       "fieldConfig": {
@@ -4469,7 +4469,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max(weka_cluster_uptime_seconds{cluster_name=~\"$cluster\"})",
@@ -4486,7 +4486,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "0 when no rebuild is running (see weka_cluster_status{status=\"REBUILDING\"}).",
       "fieldConfig": {
@@ -4554,7 +4554,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max(weka_cluster_rebuild_progress_percent{cluster_name=~\"$cluster\"})",
@@ -4571,7 +4571,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "A backend server counts as active only when every container on it is active.",
       "fieldConfig": {
@@ -4635,7 +4635,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (mode, status) (weka_cluster_server_count{cluster_name=~\"$cluster\"})",
@@ -4652,7 +4652,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "Non-zero = QoS limits are throttling that metadata op type.",
       "fieldConfig": {
@@ -4808,7 +4808,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (op_type) (max by (op_type) (weka_cluster_metadata_qos_delay_seconds_avg{cluster_name=~\"$cluster\"}))",
@@ -4824,7 +4824,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -4980,7 +4980,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "max by (op_type) (max by (op_type) (weka_cluster_metadata_latency_no_qos_seconds_avg{cluster_name=~\"$cluster\"}))",
@@ -5009,7 +5009,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -5073,7 +5073,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "count(count by (server_name) (max by (server_name, container_id, container_name, op_type) (weka_posix_client_metadata_ops_per_second{cluster_name=~\"$cluster\"})))",
@@ -5090,7 +5090,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -5148,7 +5148,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "sum by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_read_ops_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -5164,7 +5164,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -5222,7 +5222,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "sum by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_write_ops_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -5238,7 +5238,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -5319,7 +5319,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "sum by (server_name, role) (weka_container_process_count{cluster_name=~\"$cluster\", mode=\"client\", status=\"active\"})",
@@ -5334,7 +5334,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -5491,7 +5491,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "avg by (server_name) (max by (server_name, container_id, container_name, mode, role, process_id) (weka_cpu_utilization_percent{cluster_name=~\"$cluster\",server_name=~\"$client\",mode=~\"CLIENT\"}))",
@@ -5507,7 +5507,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -5664,7 +5664,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "topk(10, max by (server_name, container_id, container_name, mode, role) (weka_cpu_utilization_percent{cluster_name=~\"$cluster\",server_name=~\"$client\",mode=~\"CLIENT\"}))",
@@ -5680,7 +5680,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -5836,7 +5836,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "sum by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_read_bytes_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -5852,7 +5852,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -6008,7 +6008,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "sum by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_write_bytes_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -6024,7 +6024,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -6180,7 +6180,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "sum by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_read_ops_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -6196,7 +6196,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -6352,7 +6352,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "sum by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_write_ops_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -6368,7 +6368,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -6524,7 +6524,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "avg by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_read_latency_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -6540,7 +6540,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -6696,7 +6696,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "avg by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_write_latency_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -6712,7 +6712,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -6868,7 +6868,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "sum by (op_type) (max by (server_name, container_id, container_name, op_type) (weka_posix_client_metadata_ops_per_second{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -6884,7 +6884,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -7040,7 +7040,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "avg by (op_type) (max by (server_name, container_id, container_name, op_type) (weka_posix_client_metadata_latency_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -7056,7 +7056,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -7214,7 +7214,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.50, sum by (le) (max by (server_name, container_id, container_name, le) (weka_posix_client_read_duration_seconds_bucket{cluster_name=~\"$cluster\",server_name=~\"$client\"})))",
@@ -7226,7 +7226,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.75, sum by (le) (max by (server_name, container_id, container_name, le) (weka_posix_client_read_duration_seconds_bucket{cluster_name=~\"$cluster\",server_name=~\"$client\"})))",
@@ -7238,7 +7238,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.90, sum by (le) (max by (server_name, container_id, container_name, le) (weka_posix_client_read_duration_seconds_bucket{cluster_name=~\"$cluster\",server_name=~\"$client\"})))",
@@ -7250,7 +7250,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.95, sum by (le) (max by (server_name, container_id, container_name, le) (weka_posix_client_read_duration_seconds_bucket{cluster_name=~\"$cluster\",server_name=~\"$client\"})))",
@@ -7262,7 +7262,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.99, sum by (le) (max by (server_name, container_id, container_name, le) (weka_posix_client_read_duration_seconds_bucket{cluster_name=~\"$cluster\",server_name=~\"$client\"})))",
@@ -7274,7 +7274,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.999, sum by (le) (max by (server_name, container_id, container_name, le) (weka_posix_client_read_duration_seconds_bucket{cluster_name=~\"$cluster\",server_name=~\"$client\"})))",
@@ -7290,7 +7290,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -7448,7 +7448,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.50, sum by (le) (max by (server_name, container_id, container_name, le) (weka_posix_client_write_duration_seconds_bucket{cluster_name=~\"$cluster\",server_name=~\"$client\"})))",
@@ -7460,7 +7460,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.75, sum by (le) (max by (server_name, container_id, container_name, le) (weka_posix_client_write_duration_seconds_bucket{cluster_name=~\"$cluster\",server_name=~\"$client\"})))",
@@ -7472,7 +7472,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.90, sum by (le) (max by (server_name, container_id, container_name, le) (weka_posix_client_write_duration_seconds_bucket{cluster_name=~\"$cluster\",server_name=~\"$client\"})))",
@@ -7484,7 +7484,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.95, sum by (le) (max by (server_name, container_id, container_name, le) (weka_posix_client_write_duration_seconds_bucket{cluster_name=~\"$cluster\",server_name=~\"$client\"})))",
@@ -7496,7 +7496,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.99, sum by (le) (max by (server_name, container_id, container_name, le) (weka_posix_client_write_duration_seconds_bucket{cluster_name=~\"$cluster\",server_name=~\"$client\"})))",
@@ -7508,7 +7508,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "histogram_quantile(0.999, sum by (le) (max by (server_name, container_id, container_name, le) (weka_posix_client_write_duration_seconds_bucket{cluster_name=~\"$cluster\",server_name=~\"$client\"})))",
@@ -7524,7 +7524,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -7595,7 +7595,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "sum by (le) (max by (server_name, container_id, container_name, le) (weka_posix_client_read_size_bytes_bucket{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -7612,7 +7612,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -7683,7 +7683,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "sum by (le) (max by (server_name, container_id, container_name, le) (weka_posix_client_write_size_bytes_bucket{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -7700,7 +7700,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -7852,7 +7852,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "avg by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_read_latency_no_qos_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -7868,7 +7868,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "",
       "fieldConfig": {
@@ -8020,7 +8020,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "avg by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_write_latency_no_qos_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -8036,7 +8036,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "Non-zero means this client is being throttled by QoS.",
       "fieldConfig": {
@@ -8188,7 +8188,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "avg by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_read_qos_delay_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -8200,7 +8200,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "avg by (server_name) (max by (server_name, container_id, container_name, tenant, tenant_name) (weka_posix_client_write_qos_delay_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -8216,7 +8216,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "Number of POSIX client containers per WEKA version.",
       "fieldConfig": {
@@ -8274,7 +8274,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "count by (weka_version) (max by (server_name, container_id, container_name, weka_version) (weka_client_version_info{cluster_name=~\"$cluster\"}))",
@@ -8290,7 +8290,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "Fraction of data packets transmitted on the first attempt. Below 1 means retransmission.",
       "fieldConfig": {
@@ -8447,7 +8447,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "avg by (server_name) (max by (server_name, container_id, container_name) (weka_posix_client_goodput_tx_ratio{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -8463,7 +8463,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "ffyvyko3uo6bkd"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "Fraction of data packets received exactly once. Does not account for dropped or corrupted packets.",
       "fieldConfig": {
@@ -8620,7 +8620,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "avg by (server_name) (max by (server_name, container_id, container_name) (weka_posix_client_goodput_rx_ratio{cluster_name=~\"$cluster\",server_name=~\"$client\"}))",
@@ -8646,7 +8646,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "Already averaged over the rate window - use directly, no rate().",
           "fieldConfig": {
@@ -8799,7 +8799,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "avg by (role) (\n  max by (server_name, container_id, container_name, mode, role, process_id) (\n    weka_cpu_utilization_percent{\n      cluster_name=~\"$cluster\",\n      mode!=\"CLIENT\"\n    }\n  )\n)",
@@ -8815,7 +8815,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -8972,7 +8972,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "topk(20, max by (server_name, container_id, container_name, mode, role, process_id) (weka_cpu_utilization_percent{cluster_name=~\"$cluster\",mode!=\"CLIENT\"}))",
@@ -8988,7 +8988,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -9145,7 +9145,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "avg by (server_name) (max by (server_name, container_id, container_name, mode, role, process_id) (weka_cpu_utilization_percent{cluster_name=~\"$cluster\",server_name=~\"$server\",mode!=\"CLIENT\"}))",
@@ -9161,7 +9161,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -9317,7 +9317,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (server_name, container_name, role) (max by (server_name, container_id, container_name, mode, role) (weka_container_pending_ios_per_second{cluster_name=~\"$cluster\",server_name=~\"$server\"}))",
@@ -9333,7 +9333,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -9489,7 +9489,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (server_name) (max by (server_name, container_id, container_name, mode) (weka_server_network_receive_bytes_per_second{cluster_name=~\"$cluster\",server_name=~\"$server\"}))",
@@ -9505,7 +9505,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -9661,7 +9661,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (server_name) (max by (server_name, container_id, container_name, mode) (weka_server_network_transmit_bytes_per_second{cluster_name=~\"$cluster\",server_name=~\"$server\"}))",
@@ -9677,7 +9677,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "error_type = errors | missed | no_mbufs",
           "fieldConfig": {
@@ -9729,7 +9729,7 @@
                   }
                 ]
               },
-              "unit": "ops"
+              "unit": "cps"
             },
             "overrides": [
               {
@@ -9833,7 +9833,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (server_name, error_type) (max by (server_name, container_id, container_name, mode, error_type) (weka_server_network_receive_errors_per_second{cluster_name=~\"$cluster\",server_name=~\"$server\"}))",
@@ -9849,7 +9849,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -9901,7 +9901,7 @@
                   }
                 ]
               },
-              "unit": "ops"
+              "unit": "cps"
             },
             "overrides": [
               {
@@ -10005,7 +10005,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (server_name) (max by (server_name, container_id, container_name, mode) (weka_server_network_transmit_errors_per_second{cluster_name=~\"$cluster\",server_name=~\"$server\"}))",
@@ -10035,7 +10035,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -10099,7 +10099,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "count(count by (fs_name) (max by (fs_name, fs_id, capacity_type) (weka_filesystem_capacity_bytes{cluster_name=~\"$cluster\"})))",
@@ -10116,7 +10116,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -10180,7 +10180,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum(max by (fs_name, fs_id) (weka_filesystem_snapshot_count{cluster_name=~\"$cluster\"}-1))",
@@ -10197,7 +10197,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "Only emitted when the cluster has tiered filesystems; shows 0 when there are none.",
           "fieldConfig": {
@@ -10261,7 +10261,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum(max by (status) (weka_obs_buckets_count{cluster_name=~\"$cluster\",status=\"active\"})) or vector(0)",
@@ -10278,7 +10278,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -10336,7 +10336,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (fs_name) (max by (fs_name, fs_id, capacity_type) (weka_filesystem_capacity_bytes{cluster_name=~\"$cluster\",fs_name=~\"$fs\", capacity_type=\"total\"}))",
@@ -10352,7 +10352,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -10462,7 +10462,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (fs_name, capacity_type) (max by (fs_name, fs_id, capacity_type) (weka_filesystem_capacity_bytes{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}))",
@@ -10647,7 +10647,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -10803,7 +10803,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (fs_name, capacity_type) (max by (fs_name, fs_id, capacity_type) (weka_filesystem_capacity_bytes{cluster_name=~\"$cluster\",fs_name=~\"$fs\",capacity_type=~\"ssd_used\"}))",
@@ -10819,7 +10819,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -10975,7 +10975,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (fs_name) (max by (fs_name, fs_id) (weka_filesystem_capacity_bytes{cluster_name=~\"$cluster\",fs_name=~\"$fs\",capacity_type=\"used\"})) - on(fs_name) sum by (fs_name) (max by (fs_name, fs_id) (weka_filesystem_capacity_bytes{cluster_name=~\"$cluster\",fs_name=~\"$fs\",capacity_type=\"ssd_used\"}))",
@@ -10987,7 +10987,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (fs_name) (max by (fs_name, fs_id) (weka_filesystem_capacity_bytes{cluster_name=~\"$cluster\",fs_name=~\"$fs\",capacity_type=\"total\"})) - on(fs_name) sum by (fs_name) (max by (fs_name, fs_id) (weka_filesystem_capacity_bytes{cluster_name=~\"$cluster\",fs_name=~\"$fs\",capacity_type=\"ssd_total\"}))",
@@ -11004,7 +11004,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -11160,7 +11160,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (fs_name) (max by (fs_name, fs_id) (weka_filesystem_capacity_bytes{cluster_name=~\"$cluster\",fs_name=~\"$fs\",capacity_type=\"used\"})) / on(fs_name) sum by (fs_name) (max by (fs_name, fs_id) (weka_filesystem_capacity_bytes{cluster_name=~\"$cluster\",fs_name=~\"$fs\",capacity_type=\"total\"}))",
@@ -11176,7 +11176,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -11332,7 +11332,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (fs_name) (max by (fs_name, fs_id) (weka_filesystem_read_bytes_per_second{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}))",
@@ -11348,7 +11348,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -11504,7 +11504,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (fs_name) (max by (fs_name, fs_id) (weka_filesystem_write_bytes_per_second{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}))",
@@ -11520,7 +11520,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -11676,7 +11676,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (fs_name) (max by (fs_name, fs_id) (weka_filesystem_read_ops_per_second{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}))",
@@ -11692,7 +11692,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -11848,7 +11848,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (fs_name) (max by (fs_name, fs_id) (weka_filesystem_write_ops_per_second{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}))",
@@ -11864,7 +11864,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -12020,7 +12020,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "avg by (fs_name) (max by (fs_name, fs_id) (weka_filesystem_read_latency_seconds_avg{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}))",
@@ -12036,7 +12036,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -12192,7 +12192,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "avg by (fs_name) (max by (fs_name, fs_id) (weka_filesystem_write_latency_seconds_avg{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}))",
@@ -12208,7 +12208,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -12266,7 +12266,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (fs_name) (max by (fs_name, fs_id) (weka_filesystem_snapshot_count{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}-1)) ",
@@ -12282,7 +12282,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "1.0 means no reduction.",
           "fieldConfig": {
@@ -12340,7 +12340,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (fs_name) (max by (fs_name, fs_id) (weka_filesystem_data_reduction_ratio{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}))",
@@ -12370,7 +12370,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "Active drives emit no series. Any row here needs attention.",
           "fieldConfig": {
@@ -12421,7 +12421,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (server_name, disk_id, serial, model, target_state) (weka_drive_inactive{cluster_name=~\"$cluster\"})",
@@ -12449,7 +12449,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -12516,7 +12516,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (server_name, disk) (weka_drive_smart_composite_temp_celsius{cluster_name=~\"$cluster\",server_name=~\"$server\"})",
@@ -12532,7 +12532,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -12688,7 +12688,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (server_name, disk) (weka_drive_smart_media_errors{cluster_name=~\"$cluster\",server_name=~\"$server\"})",
@@ -12704,7 +12704,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "Non-zero indicates a SMART warning condition.",
           "fieldConfig": {
@@ -12860,7 +12860,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (server_name, disk) (weka_drive_smart_critical_warnings{cluster_name=~\"$cluster\",server_name=~\"$server\"})",
@@ -12876,7 +12876,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -13032,7 +13032,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (server_name, disk) (weka_drive_read_bytes_per_second{cluster_name=~\"$cluster\",server_name=~\"$server\"})",
@@ -13048,7 +13048,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -13204,7 +13204,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (server_name, disk) (weka_drive_write_bytes_per_second{cluster_name=~\"$cluster\",server_name=~\"$server\"})",
@@ -13220,7 +13220,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -13376,7 +13376,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (server_name, disk) (weka_drive_read_ops_per_second{cluster_name=~\"$cluster\",server_name=~\"$server\"})",
@@ -13392,7 +13392,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -13548,7 +13548,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (server_name, disk) (weka_drive_write_ops_per_second{cluster_name=~\"$cluster\",server_name=~\"$server\"})",
@@ -13564,7 +13564,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -13720,7 +13720,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (server_name, disk) (weka_drive_read_latency_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$server\"})",
@@ -13736,7 +13736,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -13892,7 +13892,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (server_name, disk) (weka_drive_write_latency_seconds_avg{cluster_name=~\"$cluster\",server_name=~\"$server\"})",
@@ -13908,7 +13908,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "weka_drive_state: one series per drive with its status (always 1).",
           "fieldConfig": {
@@ -13959,7 +13959,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (server_name, disk_id, serial, model, status) (weka_drive_state{cluster_name=~\"$cluster\"})",
@@ -14001,7 +14001,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -14072,7 +14072,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (le) (max by (le) (weka_cluster_read_duration_seconds_bucket{cluster_name=~\"$cluster\"}))",
@@ -14089,7 +14089,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -14160,7 +14160,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (le) (max by (le) (weka_cluster_write_duration_seconds_bucket{cluster_name=~\"$cluster\"}))",
@@ -14177,7 +14177,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "Rate of IO throttling events on CLIENT processes, cluster-wide.",
           "fieldConfig": {
@@ -14329,7 +14329,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max(weka_cluster_choking_level_per_second{cluster_name=~\"$cluster\"})",
@@ -14345,7 +14345,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "Snapshot ranking per scrape cycle - series membership changes between scrapes, so lines look broken.",
           "fieldConfig": {
@@ -14501,7 +14501,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (server_name, container_id, container_name) (weka_cluster_choking_level_top_servers{cluster_name=~\"$cluster\"})",
@@ -14517,7 +14517,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -14669,7 +14669,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max(weka_cluster_txq_full_per_second{cluster_name=~\"$cluster\"})",
@@ -14685,7 +14685,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -14841,7 +14841,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (server_name, container_id, container_name, process_id) (weka_cluster_txq_full_top_servers{cluster_name=~\"$cluster\"})",
@@ -14871,7 +14871,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -15027,7 +15027,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name) (weka_qd_read_bytes_per_second{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
@@ -15039,7 +15039,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name) (weka_qd_write_bytes_per_second{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
@@ -15055,7 +15055,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -15211,7 +15211,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name) (weka_qd_read_ops_per_second{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
@@ -15223,7 +15223,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name) (weka_qd_write_ops_per_second{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
@@ -15239,7 +15239,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -15395,7 +15395,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "avg by (qd_name, fs_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name) (weka_qd_read_latency_seconds_avg{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
@@ -15411,7 +15411,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -15567,7 +15567,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "avg by (qd_name, fs_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name) (weka_qd_write_latency_seconds_avg{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
@@ -15583,7 +15583,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "Used bytes from the latest quota report; soft/hard limit series exist only when a limit is set.",
           "fieldConfig": {
@@ -15739,7 +15739,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name, owner) (weka_qd_used_bytes{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
@@ -15751,7 +15751,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name, owner) (weka_qd_soft_limit_bytes{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
@@ -15763,7 +15763,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (qd_name) (max by (inode, qd_name, fs_name, path, tenant, tenant_name, owner) (weka_qd_hard_limit_bytes{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}))",
@@ -15779,7 +15779,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "Only quota domains with a hard limit are shown.",
           "fieldConfig": {
@@ -15846,10 +15846,10 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
-              "expr": "max by (cluster_name, qd_name, fs_name, path) (weka_qd_used_bytes{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}) / max by (cluster_name, qd_name, fs_name, path) (weka_qd_hard_limit_bytes{cluster_name=~\"$cluster\",qd_name=~\"$qd\"})",
+              "expr": "max by (cluster_name, qd_name, fs_name, path) (weka_qd_used_bytes{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}) / (max by (cluster_name, qd_name, fs_name, path) (weka_qd_hard_limit_bytes{cluster_name=~\"$cluster\",qd_name=~\"$qd\"}) > 0)",
               "instant": true,
               "legendFormat": "{{qd_name}} ({{fs_name}}:{{path}})",
               "range": false,
@@ -15876,7 +15876,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -16032,7 +16032,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (tenant_name) (max by (tenant, tenant_name) (weka_tenant_read_bytes_per_second{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -16044,7 +16044,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (tenant_name) (max by (tenant, tenant_name) (weka_tenant_write_bytes_per_second{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -16060,7 +16060,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -16216,7 +16216,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (tenant_name) (max by (tenant, tenant_name) (weka_tenant_read_ops_per_second{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -16228,7 +16228,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (tenant_name) (max by (tenant, tenant_name) (weka_tenant_write_ops_per_second{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -16244,7 +16244,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -16400,7 +16400,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "avg by (tenant_name) (max by (tenant, tenant_name) (weka_tenant_read_latency_seconds_avg{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -16412,7 +16412,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "avg by (tenant_name) (max by (tenant, tenant_name) (weka_tenant_read_latency_no_qos_seconds_avg{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -16428,7 +16428,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -16584,7 +16584,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "avg by (tenant_name) (max by (tenant, tenant_name) (weka_tenant_write_latency_seconds_avg{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -16596,7 +16596,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "avg by (tenant_name) (max by (tenant, tenant_name) (weka_tenant_write_latency_no_qos_seconds_avg{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -16612,7 +16612,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "Any non-zero value means this tenant's IO is hitting its QoS limit.",
           "fieldConfig": {
@@ -16768,7 +16768,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "avg by (tenant_name) (max by (tenant, tenant_name) (weka_tenant_read_qos_delay_seconds_avg{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -16780,7 +16780,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "avg by (tenant_name) (max by (tenant, tenant_name) (weka_tenant_write_qos_delay_seconds_avg{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -16796,7 +16796,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -16952,7 +16952,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (tenant_name) (max by (tenant, tenant_name, op_type) (weka_tenant_metadata_ops_per_second{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -16968,7 +16968,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -17124,7 +17124,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "avg by (tenant_name) (max by (tenant, tenant_name, op_type) (weka_tenant_metadata_latency_seconds_avg{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -17136,7 +17136,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "avg by (tenant_name) (max by (tenant, tenant_name, op_type) (weka_tenant_metadata_latency_no_qos_seconds_avg{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -17152,7 +17152,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "Non-zero = the tenant's metadata ops are throttled by QoS limits.",
           "fieldConfig": {
@@ -17308,7 +17308,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "avg by (tenant_name) (max by (tenant, tenant_name, op_type) (weka_tenant_metadata_qos_delay_seconds_avg{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -17324,7 +17324,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -17480,7 +17480,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(0.50, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_read_duration_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
@@ -17492,7 +17492,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(0.95, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_read_duration_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
@@ -17504,7 +17504,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(0.99, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_read_duration_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
@@ -17520,7 +17520,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -17676,7 +17676,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(0.50, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_write_duration_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
@@ -17688,7 +17688,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(0.95, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_write_duration_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
@@ -17700,7 +17700,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(0.99, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_write_duration_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
@@ -17730,7 +17730,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -17794,7 +17794,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max(weka_s3_buckets_count{cluster_name=~\"$cluster\"})",
@@ -17811,7 +17811,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -17875,7 +17875,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max(weka_s3_slb_active_connections{cluster_name=~\"$cluster\"})",
@@ -17892,7 +17892,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -17957,7 +17957,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum(max by (http_code_group) (weka_s3_slb_requests_per_second{cluster_name=~\"$cluster\"}))",
@@ -17974,7 +17974,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -18042,7 +18042,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum(max by (api) (weka_s3_api_failures{cluster_name=~\"$cluster\"}))",
@@ -18059,7 +18059,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -18128,7 +18128,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max(weka_s3_slb_rx_resets_per_second{cluster_name=~\"$cluster\"})",
@@ -18145,7 +18145,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -18214,7 +18214,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max(weka_s3_slb_tx_resets_per_second{cluster_name=~\"$cluster\"})",
@@ -18231,7 +18231,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "Per-interval gauge - do NOT apply rate().",
           "fieldConfig": {
@@ -18283,7 +18283,7 @@
                   }
                 ]
               },
-              "unit": "ops"
+              "unit": "none"
             },
             "overrides": [
               {
@@ -18387,7 +18387,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (api) (weka_s3_api_ops{cluster_name=~\"$cluster\"})",
@@ -18397,13 +18397,13 @@
               "refId": "A"
             }
           ],
-          "title": "S3 Operations by API",
+          "title": "S3 Operations by API (per interval)",
           "type": "timeseries"
         },
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "Server-side 5xx plus handler errors.",
           "fieldConfig": {
@@ -18559,7 +18559,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (api) (weka_s3_api_failures{cluster_name=~\"$cluster\"})",
@@ -18575,7 +18575,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -18731,7 +18731,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (api) (weka_s3_api_ttfb_seconds{cluster_name=~\"$cluster\"})",
@@ -18747,7 +18747,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -18903,7 +18903,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (api) (weka_s3_api_ttlb_seconds{cluster_name=~\"$cluster\"})",
@@ -18919,7 +18919,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -19071,7 +19071,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (http_code_group) (weka_s3_slb_requests_per_second{cluster_name=~\"$cluster\"})",
@@ -19087,7 +19087,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "le converted from milliseconds to seconds. Windowed values - no rate().",
           "fieldConfig": {
@@ -19158,7 +19158,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (le) (max by (le) (weka_s3_ttlb_seconds_bucket{cluster_name=~\"$cluster\"}))",
@@ -19175,7 +19175,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "weka_s3_bucket_{read,write}_bytes, windowed per scrape interval. bucket=\"_all\" = no per-bucket attribution (cluster < 5.1.30). With the per-cluster tenant-metrics toggle only root-owned buckets are emitted.",
           "fieldConfig": {
@@ -19331,7 +19331,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (fs_name, bucket) (max by (fs_name, fs_id, bucket, tenant, tenant_name) (weka_s3_bucket_read_bytes{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}))",
@@ -19343,7 +19343,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (fs_name, bucket) (max by (fs_name, fs_id, bucket, tenant, tenant_name) (weka_s3_bucket_write_bytes{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}))",
@@ -19353,13 +19353,13 @@
               "refId": "B"
             }
           ],
-          "title": "S3 Throughput by Bucket",
+          "title": "S3 Bytes by Bucket (per interval)",
           "type": "timeseries"
         },
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "weka_s3_bucket_requests, windowed per scrape interval (no rate()).",
           "fieldConfig": {
@@ -19515,7 +19515,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (fs_name, bucket, api) (max by (fs_name, fs_id, bucket, tenant, tenant_name, api) (weka_s3_bucket_requests{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}))",
@@ -19525,13 +19525,13 @@
               "refId": "A"
             }
           ],
-          "title": "S3 Requests by Bucket",
+          "title": "S3 Requests by Bucket (per interval)",
           "type": "timeseries"
         },
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "weka_s3_bucket_responses, code class 1xx-5xx, windowed per scrape interval (no rate()).",
           "fieldConfig": {
@@ -19687,7 +19687,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (fs_name, bucket, code) (max by (fs_name, fs_id, bucket, tenant, tenant_name, code) (weka_s3_bucket_responses{cluster_name=~\"$cluster\",fs_name=~\"$fs\"}))",
@@ -19697,13 +19697,13 @@
               "refId": "A"
             }
           ],
-          "title": "S3 Response Codes by Bucket",
+          "title": "S3 Response Codes by Bucket (per interval)",
           "type": "timeseries"
         },
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -19855,7 +19855,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (op_type) (weka_s3_bucket_ops_per_second{cluster_name=~\"$cluster\"})",
@@ -19871,7 +19871,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -20027,7 +20027,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (op_type, shard) (weka_s3_lifecycle_ops_per_second{cluster_name=~\"$cluster\"})",
@@ -20043,7 +20043,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -20199,7 +20199,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (op_type, bucketname) (weka_s3_lifecycle_bucket_ops_per_second{cluster_name=~\"$cluster\"})",
@@ -20215,7 +20215,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "S3 QoS bucket-busy gate rejections (HTTP 503). \"Bucket\" is the QoS token bucket, not an S3 bucket.",
           "fieldConfig": {
@@ -20371,7 +20371,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "max by (api) (max by (api) (weka_s3_qos_rejects_per_second{cluster_name=~\"$cluster\"}))",
@@ -20387,7 +20387,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "Sessions = requests that hit EXFULL and entered the retry path; attempts >= sessions. Canceled = client disconnect/timeout; exhausted = retry budget used up, HTTP 503.",
           "fieldConfig": {
@@ -20543,7 +20543,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum(max by (op) (weka_s3_qos_retry_sessions_per_second{cluster_name=~\"$cluster\"}))",
@@ -20555,7 +20555,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum(max by (op) (weka_s3_qos_retry_attempts_per_second{cluster_name=~\"$cluster\"}))",
@@ -20567,7 +20567,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum(max by (op) (weka_s3_qos_retry_canceled_per_second{cluster_name=~\"$cluster\"}))",
@@ -20579,7 +20579,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum(max by (op) (weka_s3_qos_retry_exhausted_per_second{cluster_name=~\"$cluster\"}))",
@@ -20595,7 +20595,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "Per scrape interval. Root tenant is excluded; absent on clusters < 5.1.30.",
           "fieldConfig": {
@@ -20751,7 +20751,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (tenant_name) (max by (tenant, tenant_name) (weka_tenant_s3_read_bytes{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -20763,7 +20763,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (tenant_name) (max by (tenant, tenant_name) (weka_tenant_s3_write_bytes{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -20779,7 +20779,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -20935,7 +20935,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (tenant_name, api) (max by (tenant, tenant_name, api) (weka_tenant_s3_requests{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -20951,7 +20951,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -21107,7 +21107,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (tenant_name, code) (max by (tenant, tenant_name, code) (weka_tenant_s3_status{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -21123,7 +21123,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "Top finite bucket is 0.5 s, so higher quantiles saturate there.",
           "fieldConfig": {
@@ -21279,7 +21279,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(0.50, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_s3_ttlb_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
@@ -21291,7 +21291,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(0.95, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_s3_ttlb_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
@@ -21303,7 +21303,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "histogram_quantile(0.99, sum by (tenant_name, le) (max by (tenant, tenant_name, le) (weka_tenant_s3_ttlb_seconds_bucket{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"})))",
@@ -21319,7 +21319,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -21475,7 +21475,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (tenant_name) (max by (tenant, tenant_name, api) (weka_tenant_s3_qos_rejects_per_second{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -21491,7 +21491,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "ffyvyko3uo6bkd"
+            "uid": "${DS_PROMETHEUS}"
           },
           "description": "",
           "fieldConfig": {
@@ -21647,7 +21647,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (tenant_name) (max by (tenant, tenant_name, op) (weka_tenant_s3_qos_retry_sessions_per_second{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -21659,7 +21659,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (tenant_name) (max by (tenant, tenant_name, op) (weka_tenant_s3_qos_retry_attempts_per_second{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -21671,7 +21671,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (tenant_name) (max by (tenant, tenant_name, op) (weka_tenant_s3_qos_retry_canceled_per_second{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -21683,7 +21683,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "ffyvyko3uo6bkd"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "sum by (tenant_name) (max by (tenant, tenant_name, op) (weka_tenant_s3_qos_retry_exhausted_per_second{cluster_name=~\"$cluster\",tenant_name=~\"$tenant\"}))",
@@ -21712,6 +21712,20 @@
   "templating": {
     "list": [
       {
+        "current": {},
+        "hide": 0,
+        "includeAll": false,
+        "label": "Datasource",
+        "multi": false,
+        "name": "DS_PROMETHEUS",
+        "options": [],
+        "query": "prometheus",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "type": "datasource"
+      },
+      {
         "allValue": ".*",
         "current": {
           "text": "All",
@@ -21721,7 +21735,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "ffyvyko3uo6bkd"
+          "uid": "${DS_PROMETHEUS}"
         },
         "definition": "label_values(weka_cluster_status, cluster_name)",
         "includeAll": true,
@@ -21748,7 +21762,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "ffyvyko3uo6bkd"
+          "uid": "${DS_PROMETHEUS}"
         },
         "definition": "label_values(weka_filesystem_capacity_bytes, fs_name)",
         "includeAll": true,
@@ -21775,7 +21789,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "ffyvyko3uo6bkd"
+          "uid": "${DS_PROMETHEUS}"
         },
         "definition": "label_values(weka_cpu_utilization_percent, server_name)",
         "includeAll": true,
@@ -21800,7 +21814,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "ffyvyko3uo6bkd"
+          "uid": "${DS_PROMETHEUS}"
         },
         "definition": "label_values(weka_posix_client_metadata_ops_per_second, server_name)",
         "includeAll": true,
@@ -21825,7 +21839,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "ffyvyko3uo6bkd"
+          "uid": "${DS_PROMETHEUS}"
         },
         "definition": "label_values(weka_tenant_read_ops_per_second, tenant_name)",
         "includeAll": true,
@@ -21850,7 +21864,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "ffyvyko3uo6bkd"
+          "uid": "${DS_PROMETHEUS}"
         },
         "definition": "label_values(weka_qd_write_ops_per_second, qd_name)",
         "includeAll": true,
@@ -21884,8 +21898,8 @@
       "1d"
     ]
   },
-  "timezone": "Asia/Taipei",
+  "timezone": "browser",
   "title": "WEKA LWH Exporter v2",
-  "uid": "weka-exporter-v2-2",
+  "uid": "weka-exporter-v2",
   "version": 65
 }

@@ -23,13 +23,70 @@ See [Prometheus scrape example](#prometheus-scrape-example) for setup.
 
 ## Screenshots
 
-**Cluster Info**: status, capacity, throughput/IOPS, protection, alerts, latency percentiles, IO distribution
+One screenshot per row (all rows expanded; taken with LWH 5.1.2 exporter v2 on a lab cluster).
 
-![Cluster Info row](images/cluster-info.png)
+<details>
+<summary><b>Cluster Info</b>: status, capacity, throughput/IOPS, protection, alerts, latency percentiles, process health</summary>
 
-**Row overview and Tenants**: template variables, collapsed rows, tenant throughput/IOPS/latency/QoS delay
+![Cluster Info row](images/row-01-cluster-info.png)
 
-![Rows and Tenants](images/rows-tenants.png)
+</details>
+
+<details>
+<summary><b>WEKA Clients</b>: POSIX client IOPS, throughput, latency, size distribution, goodput</summary>
+
+![WEKA Clients row](images/row-02-weka-clients.png)
+
+</details>
+
+<details>
+<summary><b>Cluster Compute & Network</b>: CPU by role/server, busiest processes, network RX/TX and errors</summary>
+
+![Cluster Compute & Network row](images/row-03-cluster-compute-network.png)
+
+</details>
+
+<details>
+<summary><b>Filesystems</b>: capacity breakdown, SSD/OBS capacity, throughput/IOPS/latency by FS, snapshots</summary>
+
+![Filesystems row](images/row-04-filesystems.png)
+
+</details>
+
+<details>
+<summary><b>Drives</b>: drive health, SMART, throughput/IOPS/latency, inventory</summary>
+
+![Drives row](images/row-05-drives.png)
+
+</details>
+
+<details>
+<summary><b>Latency Distribution & Congestion</b>: read/write duration heatmaps, choking, TX queue full</summary>
+
+![Latency Distribution & Congestion row](images/row-06-latency-congestion.png)
+
+</details>
+
+<details>
+<summary><b>Quota Domains</b>: quota domain throughput/IOPS/latency, usage vs limits</summary>
+
+![Quota Domains row](images/row-07-quota-domains.png)
+
+</details>
+
+<details>
+<summary><b>Tenants</b>: tenant throughput/IOPS/latency/QoS delay, metadata</summary>
+
+![Tenants row](images/row-08-tenants.png)
+
+</details>
+
+<details>
+<summary><b>S3 Protocol</b>: S3 ops, failures, TTFB/TTLB, per-bucket and per-tenant stats, QoS</summary>
+
+![S3 Protocol row](images/row-09-s3-protocol.png)
+
+</details>
 
 ## Repository layout
 
@@ -41,9 +98,7 @@ See [Prometheus scrape example](#prometheus-scrape-example) for setup.
 ├── docs/
 │   ├── exporter-v2-metrics-lwh-5.1.2.yaml   # metric reference, LWH 5.1.2 (current)
 │   └── exporter-v2-metrics-lwh-5.0.2.yaml   # metric reference, LWH 5.0.2 (previous)
-└── images/                         # README screenshots (taken before the 5.1.2 update)
-    ├── cluster-info.png
-    └── rows-tenants.png
+└── images/                         # README screenshots, one per dashboard row (row-01 … row-09)
 ```
 
 ## Template variables
@@ -107,13 +162,7 @@ The exporter v2 metric set grew from 102 to 136 metrics (YAML `changed_at: 2026-
 
 1. **Dashboards → New → Import**.
 2. Upload `dashboards/weka-lwh-exporter-v2.json`.
-3. Pick your Prometheus datasource and import.
-
-> The JSON references the datasource UID `ffyvyko3uo6bkd`. If your Prometheus datasource has a different UID, either select it at import time or replace the UID in the file:
->
-> ```bash
-> sed -i 's/ffyvyko3uo6bkd/<your-datasource-uid>/g' dashboards/weka-lwh-exporter-v2.json
-> ```
+3. Import. The dashboard uses a `Datasource` variable (`DS_PROMETHEUS`, type Prometheus); after import, pick your Prometheus datasource from the dropdown at the top of the dashboard.
 
 ## Prometheus scrape example
 
